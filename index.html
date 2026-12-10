@@ -3,139 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InfoUmmat - Portal Literasi & Informasi Layanan Keumatan</title>
+    <title>InfoUmmat - Portal Literasi & Informasi Keumatan</title>
     <style>
         :root {
-            --primary: #0f6848;
-            --primary-dark: #094731;
-            --bg-light: #f4f7f6;
-            --text-dark: #1f2937;
-            --text-muted: #4b5563;
-            --white: #ffffff;
-            --border: #e5e7eb;
+            --bg-body: #0b0f17;
+            --bg-card: #131a26;
+            --bg-card-hover: #1a2333;
+            --primary: #10b981;
+            --primary-dark: #064e3b;
+            --accent: #f59e0b;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #1f2937;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
-        
-        /* Header & Navigasi */
-        header { background-color: var(--primary); color: var(--white); padding: 1.2rem 5%; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-        .nav-container { max-width: 1050px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .logo { font-size: 1.5rem; font-weight: 700; text-decoration: none; color: var(--white); }
-        .logo span { font-weight: 300; font-size: 0.95rem; display: block; opacity: 0.9; }
-        nav a { color: var(--white); text-decoration: none; margin-left: 1.2rem; font-size: 0.95rem; font-weight: 500; }
-        nav a:hover { text-decoration: underline; }
+        body { background-color: var(--bg-body); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Navbar Atas */
+        header { background-color: #090d14; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .nav-wrap { max-width: 1180px; margin: 0 auto; padding: 0.9rem 4%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .brand { display: flex; align-items: center; gap: 0.7rem; }
+        .brand-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), #059669); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; font-size: 1.1rem; }
+        .brand-text strong { display: block; font-size: 1.15rem; letter-spacing: 0.5px; color: #fff; }
+        .brand-text span { font-size: 0.75rem; color: var(--primary); display: block; }
+        nav { display: flex; gap: 1.3rem; flex-wrap: wrap; font-size: 0.9rem; font-weight: 500; color: #d1d5db; }
+        nav a:hover { color: var(--primary); }
+        .btn-disclaimer { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 0.3rem 0.75rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
 
         /* Hero Banner */
-        .hero { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: var(--white); padding: 3.5rem 5%; text-align: center; }
-        .hero h1 { font-size: 2rem; margin-bottom: 0.8rem; }
-        .hero p { max-width: 680px; margin: 0 auto; font-size: 1.05rem; opacity: 0.95; }
+        .hero { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); padding: 2.8rem 4%; border-bottom: 1px solid var(--border); }
+        .hero-inner { max-width: 1180px; margin: 0 auto; }
+        .hero-tag { display: inline-block; background: rgba(16, 185, 129, 0.2); color: #6ee7b7; padding: 0.25rem 0.7rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; margin-bottom: 0.7rem; }
+        .hero h1 { font-size: 1.9rem; margin-bottom: 0.5rem; color: #fff; }
+        .hero p { color: #d1d5db; max-width: 720px; font-size: 0.98rem; }
 
-        /* Container Utama */
-        main { max-width: 1050px; margin: 2.5rem auto; padding: 0 5%; }
-        .section-title { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 1.2rem; border-left: 4px solid var(--primary); padding-left: 0.8rem; }
+        /* Bar Akses Cepat Layanan (4 Kolom seperti referensi) */
+        .quick-bar { max-width: 1180px; margin: -1.6rem auto 2rem; padding: 0 4%; }
+        .quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.9rem; }
+        .quick-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; display: flex; align-items: center; gap: 0.9rem; box-shadow: 0 4px 12px rgba(0,0,0,0.3); transition: 0.2s; }
+        .quick-card:hover { background: var(--bg-card-hover); border-color: var(--primary); transform: translateY(-2px); }
+        .q-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(16, 185, 129, 0.12); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.1rem; flex-shrink: 0; }
+        .q-info h4 { font-size: 0.95rem; color: #fff; margin-bottom: 0.15rem; }
+        .q-info span { font-size: 0.78rem; color: var(--text-muted); }
 
-        /* Kartu Layanan */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-bottom: 3rem; }
-        .card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.2s; }
-        .card:hover { transform: translateY(-3px); }
-        .card h3 { color: var(--primary); font-size: 1.15rem; margin-bottom: 0.6rem; }
-        .card p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem; }
-        .badge { display: inline-block; background: #e6f4ef; color: var(--primary-dark); font-size: 0.78rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 5px; }
+        /* Layout 2 Kolom: Kiri (Panduan Utama) & Kanan (Artikel & Edukasi Terbaru) */
+        .main-layout { max-width: 1180px; margin: 0 auto 3rem; padding: 0 4%; display: grid; grid-template-columns: 2fr 1fr; gap: 1.8rem; align-items: start; }
+        .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+        .section-head h2 { font-size: 1.25rem; color: #fff; border-left: 4px solid var(--primary); padding-left: 0.7rem; }
 
-        /* Artikel Terbaru */
-        .article-list { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 3rem; }
-        .article-item { padding: 1rem 0; border-bottom: 1px solid var(--border); }
-        .article-item:last-child { border-bottom: none; padding-bottom: 0; }
-        .article-item h4 { color: var(--text-dark); margin-bottom: 0.3rem; }
-        .article-item p { font-size: 0.9rem; color: var(--text-muted); }
+        /* Kolom Kiri: Sorotan & Kartu Panduan */
+        .featured-box { background: linear-gradient(180deg, #131a26 0%, #0f172a 100%); border: 1px solid var(--border); border-radius: 12px; padding: 1.6rem; margin-bottom: 1.5rem; }
+        .badge { display: inline-block; background: var(--primary); color: #052e16; font-size: 0.72rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; text-transform: uppercase; margin-bottom: 0.7rem; }
+        .featured-box h3 { font-size: 1.4rem; margin-bottom: 0.6rem; color: #fff; }
+        .featured-box p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 1rem; }
 
-        /* Tentang Kami & Kontak */
-        .about-box { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 2.5rem; }
-        .about-box p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+        .guide-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.3rem; transition: 0.2s; }
+        .guide-card:hover { border-color: var(--primary); background: var(--bg-card-hover); }
+        .guide-card h4 { color: #fff; font-size: 1.05rem; margin-bottom: 0.5rem; }
+        .guide-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+        .guide-meta { font-size: 0.78rem; color: var(--primary); font-weight: 600; }
 
-        /* Footer & Disclaimer Aman */
-        footer { background-color: #111827; color: #d1d5db; padding: 2.5rem 5%; font-size: 0.88rem; }
-        .footer-container { max-width: 1050px; margin: 0 auto; }
-        .disclaimer-box { background-color: #1f2937; border-left: 4px solid #f59e0b; padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1.5rem; color: #f3f4f6; }
+        /* Kolom Kanan: Sidebar Artikel & Edukasi Terbaru */
+        .sidebar { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.3rem; }
+        .sidebar-list { display: flex; flex-direction: column; gap: 1rem; }
+        .side-item { display: flex; gap: 0.85rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); align-items: flex-start; }
+        .side-item:last-child { border-bottom: none; padding-bottom: 0; }
+        .side-num { background: #1f2937; color: var(--primary); font-weight: 700; font-size: 0.85rem; min-width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-top: 0.15rem; }
+        .side-content h4 { font-size: 0.92rem; color: #f3f4f6; line-height: 1.4; margin-bottom: 0.25rem; }
+        .side-content h4:hover { color: var(--primary); }
+        .side-content span { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* Tentang Kami & Disclaimer */
+        .info-panel { max-width: 1180px; margin: 0 auto 2.5rem; padding: 0 4%; }
+        .about-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem; }
+        .about-card h3 { font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem; }
+        .about-card p { font-size: 0.9rem; color: var(--text-muted); }
+
+        footer { background: #070a10; border-top: 1px solid var(--border); padding: 2rem 4%; font-size: 0.85rem; color: var(--text-muted); }
+        .footer-inner { max-width: 1180px; margin: 0 auto; }
+        .disclaimer-box { background: rgba(245, 158, 11, 0.08); border-left: 4px solid var(--accent); padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1.2rem; color: #e5e7eb; }
         .disclaimer-box strong { color: #fbbf24; }
-        .copyright { text-align: center; color: #9ca3af; font-size: 0.82rem; }
+        .copy { text-align: center; font-size: 0.8rem; color: #6b7280; }
+
+        /* Responsif untuk layar HP */
+        @media (max-width: 860px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="nav-container">
-            <a href="#" class="logo">InfoUmmat <span>Portal Literasi & Informasi Keumatan</span></a>
+        <div class="nav-wrap">
+            <a href="#" class="brand">
+                <div class="brand-icon">IU</div>
+                <div class="brand-text">
+                    <strong>INFOUMMAT</strong>
+                    <span>Portal Literasi & Informasi Keumatan</span>
+                </div>
+            </a>
             <nav>
-                <a href="#layanan">Panduan Layanan</a>
-                <a href="#artikel">Artikel</a>
+                <a href="#beranda">Beranda</a>
+                <a href="#panduan">Panduan Layanan</a>
+                <a href="#artikel">Artikel Edukasi</a>
                 <a href="#tentang">Tentang Kami</a>
-                <a href="#disclaimer">Disclaimer</a>
+                <a href="#disclaimer" class="btn-disclaimer">Disclaimer</a>
             </nav>
         </div>
     </header>
 
-    <section class="hero">
-        <h1>Informasi Lengkap Administrasi & Layanan Keumatan</h1>
-        <p>Panduan praktis mengenai syarat pernikahan, jadwal bimbingan perkawinan, prosedur ikrar wakaf (AIW), serta pendampingan mualaf sesuai regulasi yang berlaku.</p>
+    <section class="hero" id="beranda">
+        <div class="hero-inner">
+            <span class="hero-tag">Edukasi Administrasi Layanan Umat</span>
+            <h1>Panduan Jelas & Transparan Layanan Keumatan</h1>
+            <p>Pusat informasi literasi mengenai persyaratan pencatatan pernikahan, bimbingan perkawinan (Bimwin), prosedur ikrar wakaf (AIW), serta pembinaan mualaf sesuai regulasi yang berlaku.</p>
+        </div>
     </section>
 
-    <main>
-        <h2 class="section-title" id="layanan">Panduan Informasi Utama</h2>
-        <div class="grid">
-            <div class="card">
-                <span class="badge">Pernikahan</span>
-                <h3>Syarat & Prosedur Nikah</h3>
-                <p>Panduan kelengkapan berkas N1–N4, alur pendaftaran daring maupun tatap muka, serta ketentuan biaya nikah di kantor (Rp0) maupun di luar kantor.</p>
-            </div>
-            <div class="card">
-                <span class="badge">Edukasi Pranikah</span>
-                <h3>Bimbingan Perkawinan (Bimwin)</h3>
-                <p>Informasi jadwal pelaksanaan, materi pembekalan calon pengantin (Catin), dan syarat mendapatkan sertifikat bimbingan perkawinan.</p>
-            </div>
-            <div class="card">
-                <span class="badge">Perwakafan</span>
-                <h3>Ikrar Wakaf & Akta (AIW)</h3>
-                <p>Tata cara pengurusan ikrar wakaf tanah atau harta benda, kelengkapan dokumen wakif dan nazhir, hingga penerbitan Akta Ikrar Wakaf (AIW).</p>
-            </div>
-            <div class="card">
-                <span class="badge">Pembinaan Mualaf</span>
-                <h3>Ikrar Syahadat & Piagam</h3>
-                <p>Prosedur pengucapan ikrar masuk Islam, pendampingan saksi, serta alur penerbitan surat keterangan atau piagam mualaf.</p>
-            </div>
+    <!-- Bar Akses Cepat 4 Kategori -->
+    <div class="quick-bar">
+        <div class="quick-grid">
+            <a href="#nikah" class="quick-card">
+                <div class="q-icon">01</div>
+                <div class="q-info">
+                    <h4>Syarat & Alur Nikah</h4>
+                    <span>Berkas N1–N4 & Ketentuan Biaya</span>
+                </div>
+            </a>
+            <a href="#bimwin" class="quick-card">
+                <div class="q-icon">02</div>
+                <div class="q-info">
+                    <h4>Jadwal Bimwin</h4>
+                    <span>Bimbingan Perkawinan Catin</span>
+                </div>
+            </a>
+            <a href="#wakaf" class="quick-card">
+                <div class="q-icon">03</div>
+                <div class="q-info">
+                    <h4>Ikrar Wakaf (AIW)</h4>
+                    <span>Syarat Wakif, Nazhir & Akta</span>
+                </div>
+            </a>
+            <a href="#mualaf" class="quick-card">
+                <div class="q-icon">04</div>
+                <div class="q-info">
+                    <h4>Layanan Mualaf</h4>
+                    <span>Ikrar Syahadat & Piagam</span>
+                </div>
+            </a>
         </div>
+    </div>
 
-        <h2 class="section-title" id="artikel">Artikel & Edukasi Terbaru</h2>
-        <div class="article-list">
-            <div class="article-item">
-                <h4>Daftar Dokumen Wajib Sebelum Mendaftar Nikah ke Kantor Pelayanan</h4>
-                <p>Ringkasan berkas dari tingkat desa/kelurahan hingga pemeriksaan berkas calon pengantin agar proses berjalan lancar tanpa bolak-balik.</p>
-            </div>
-            <div class="article-item">
-                <h4>Mengenal Perbedaan Akta Ikrar Wakaf (AIW) dan Akta Pengganti AIW (APAIW)</h4>
-                <p>Penjelasan ringkas mengenai legalitas aset wakaf agar terlindungi secara hukum negara dan syariat.</p>
-            </div>
-            <div class="article-item">
-                <h4>Langkah Administrasi Kependudukan Setelah Memperoleh Piagam Mualaf</h4>
-                <p>Panduan pembaruan data kolom agama pada KTP dan Kartu Keluarga di dinas kependudukan setempat.</p>
-            </div>
-        </div>
-
-        <h2 class="section-title" id="tentang">Tentang InfoUmmat</h2>
-        <div class="about-box">
-            <p><strong>InfoUmmat</strong> adalah media literasi dan edukasi independen yang disusun untuk membantu masyarakat memahami alur administrasi layanan keumatan secara jelas, transparan, dan sesuai peraturan perundang-undangan.</p>
-            <p>Situs ini hanya menyajikan informasi edukatif dan <strong>tidak menerima titipan berkas, pengurusan jasa perantara (calo), maupun pungutan biaya dalam bentuk apa pun</strong>. Seluruh pengurusan administrasi wajib dilakukan langsung oleh pemohon melalui loket pelayanan resmi yang berwenang.</p>
-        </div>
-    </main>
-
-    <footer id="disclaimer">
-        <div class="footer-container">
-            <div class="disclaimer-box">
-                <strong>DISCLAIMER (PENYANGKALAN):</strong> Website InfoUmmat dikelola secara mandiri sebagai sarana informasi publik dan edukasi masyarakat, serta <strong>bukan situs resmi Kementerian Agama atau Kantor Urusan Agama (KUA)</strong>. Seluruh ketentuan persyaratan, jadwal, dan regulasi mengacu pada peraturan resmi pemerintah yang berlaku di kantor pelayanan setempat.
-            </div>
-            <p class="copyright">&copy; 2026 InfoUmmat — Portal Literasi & Informasi Keumatan.</p>
-        </div>
-    </footer>
-
-</body>
-</html>
+    <!-- Konten Utama: Kiri (Panduan) & Kanan (Artikel & Edukasi Terbaru) -->
+    <div class="main-layout" id="panduan">
+        
+        <!-- KOLOM KIRI -->
+        <div>
